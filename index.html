@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neue Mailadresse</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>Neue Mailadresse</h1>
+<div class="env"><div class="in">
+<div id="adr" aria-live="polite">…@behutsam.online</div>
+<p id="msg" role="status">Ein Klick erzeugt eine Adresse und kopiert sie.</p>
+<form id="f">
+<div><label for="note">Wofür? (kannst du leer lassen)</label><input id="note" maxlength="60" placeholder="z. B. Netflix" autocomplete="off"></div>
+<button id="neu">Neue Adresse</button>
+</form>
+</div></div>
+</header>
+<main>
+<div class="top"><h2 id="zahl">Deine Adressen</h2><input id="q" type="search" placeholder="Suchen" aria-label="Adressen durchsuchen"></div>
+<ul id="list"></ul>
+<p id="leer"></p>
+<p class="hint">Die Liste liegt nur in diesem Browser. Sichere sie ab und zu, dann kannst du sie auch auf einem anderen Gerät laden. Entfernen löscht nur den Eintrag, Mails an die Adresse kommen weiter an.</p>
+<div class="save"><button id="exp" type="button">Liste sichern</button><button id="imp" type="button">Liste laden</button><input id="file" type="file" accept=".json,application/json" hidden></div>
+</main>
+<div id="undo" role="status" hidden><span>Eintrag entfernt</span><button id="back">Rückgängig</button></div>
+<script src="app.js"></script>
+</body>
+</html>
