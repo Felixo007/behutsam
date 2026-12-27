@@ -10,7 +10,8 @@ const okRow=r=>r&&typeof r.address==='string'&&/^[a-z0-9-]+@behutsam\.online$/.t
 const read=()=>{const o=JSON.parse(localStorage.getItem(KEY)||'{}');rows.clear();for(const[id,r]of Object.entries(o))if(okRow(r))rows.set(id,{address:r.address,note:String(r.note||'').slice(0,60),created:r.created})};
 const change=f=>{read();f();localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(rows)));draw()};
 const make=note=>{let a;do a=(slug(note)||slug(WORDS[rnd(WORDS.length)]))+'-'+code()+'@'+DOMAIN;while([...rows.values()].some(r=>r.address===a));return a};
-const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch{return false}};
+const copyOld=t=>{const a=document.createElement('textarea'),f=document.activeElement;a.value=t;a.readOnly=true;a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();f?.focus?.();return ok};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch{return copyOld(t)}};
 const say=t=>$('msg').textContent=t;
 const day=t=>new Date(t).toLocaleDateString('de-DE',{day:'numeric',month:'short',year:'numeric'});
 
